@@ -10,6 +10,14 @@ build/
 .env.*
 !.env.example
 
+# AI coding tool files
+.agents/
+.claude/
+.windsurf/
+
+# Prisma AI skill metadata
+backend/skills-lock.json
+
 # Logs
 *.log
 npm-debug.log*
