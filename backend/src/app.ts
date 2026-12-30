@@ -2,11 +2,16 @@
 import express from "express";
 import cors from "cors";
 import authRoutes from "./routes/auth.routes.js";
+import departmentRoutes from "./routes/department.routes.js";
+import employeeRoutes from "./routes/employee.routes.js";
+import usersRoutes from "./routes/users.routes.js";
+import { requirePasswordChanged } from "./middleware/password.middleware.js";
 import {
   authenticateToken,
   authorizeRoles
 } from "./middleware/auth.middleware.js";
 import { prisma } from "./config/prisma.js";
+
 
 const app = express();
 
@@ -14,6 +19,9 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use("/api/auth", authRoutes);
+app.use("/api/departments", departmentRoutes);
+app.use("/api/employees", employeeRoutes);
+app.use("/api/users", usersRoutes);
 
 // Health check route
 app.get("/api/health", (req, res) => {
@@ -24,7 +32,7 @@ app.get("/api/health", (req, res) => {
 });
 
 // Authenticated user details
-app.get("/api/auth/me", authenticateToken, async (req, res) => {
+app.get("/api/auth/me", authenticateToken, requirePasswordChanged, async (req, res) => {
   try {
     const user = await prisma.user.findUnique({
       where: {

@@ -21,3 +21,32 @@ export const registerCompanySchema = z
   identifier: z.string().trim().min(1, "Email or Employee ID is required"),
   password: z.string().min(1, "Password is required"),
 });
+
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z
+      .string()
+      .min(1, "Current password is required"),
+
+    newPassword: z
+      .string()
+      .min(8, "New password must contain at least 8 characters"),
+
+    confirmPassword: z
+      .string()
+      .min(1, "Please confirm your new password"),
+  })
+  .refine(
+    (data) => data.newPassword === data.confirmPassword,
+    {
+      message: "Passwords do not match",
+      path: ["confirmPassword"],
+    }
+  )
+  .refine(
+    (data) => data.currentPassword !== data.newPassword,
+    {
+      message: "New password must be different from current password",
+      path: ["newPassword"],
+    }
+  );

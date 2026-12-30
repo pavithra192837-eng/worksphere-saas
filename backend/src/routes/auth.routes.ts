@@ -135,6 +135,13 @@ router.post("/login", async (req, res) => {
         message: "Invalid email or password",
       });
     }
+    // Check whether the account is active
+    if (!user.isActive) {
+      return res.status(403).json({
+        success: false,
+        message: "Your account is inactive. Contact your company administrator.",
+      });
+    }
 
     // 3. Verify password
     const isPasswordValid = await bcrypt.compare(
@@ -180,6 +187,7 @@ router.post("/login", async (req, res) => {
           employeeId: user.employeeId,
           role: user.role,
           companyId: user.companyId,
+          mustChangePassword: user.mustChangePassword,
         },
       },
     });

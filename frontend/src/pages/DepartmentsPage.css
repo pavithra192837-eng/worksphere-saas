@@ -1,0 +1,352 @@
+
+.departments-page {
+  padding: 32px;
+}
+
+.departments-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.departments-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.departments-eyebrow {
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.departments-header h1 {
+  margin: 8px 0;
+  color: var(--color-heading);
+  font-family: "Manrope", sans-serif;
+  font-size: 28px;
+}
+
+.departments-header p,
+.departments-section-heading p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.departments-refresh-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: white;
+  color: var(--color-heading);
+  cursor: pointer;
+}
+
+.departments-refresh-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.department-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.department-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px;
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.department-summary-icon,
+.department-row-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.department-summary-icon.active-icon {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.department-summary-icon.inactive-icon {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.department-summary-card span {
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.department-summary-card h2 {
+  margin: 5px 0 0;
+  color: var(--color-heading);
+  font-size: 24px;
+}
+
+.departments-content-card {
+  padding: 24px;
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.departments-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.departments-section-heading h2 {
+  margin: 0 0 6px;
+  color: var(--color-heading);
+  font-size: 18px;
+}
+
+.department-count {
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.departments-toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.department-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  max-width: 420px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-text-muted);
+}
+
+.department-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+}
+
+.department-status-filter {
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: white;
+  color: var(--color-heading);
+}
+
+.departments-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.departments-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.departments-table th {
+  padding: 14px;
+  background: #f8fafc;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.departments-table td {
+  padding: 16px 14px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: 14px;
+}
+
+.department-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.department-row-icon {
+  width: 36px;
+  height: 36px;
+}
+
+.department-name-cell strong {
+  color: var(--color-heading);
+}
+
+.department-status {
+  display: inline-flex;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-active {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.status-inactive {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.departments-message,
+.departments-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 220px;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.departments-message h3 {
+  margin: 0;
+  color: var(--color-heading);
+}
+
+.departments-message p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.departments-error {
+  color: var(--color-danger);
+}
+
+.departments-error button {
+  padding: 8px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background: white;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .departments-page {
+    padding: 20px 14px;
+  }
+
+  .department-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .departments-header {
+    align-items: flex-start;
+  }
+
+  .departments-content-card {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .departments-header {
+    flex-direction: column;
+  }
+
+  .departments-toolbar {
+    flex-direction: column;
+  }
+
+  .department-search {
+    max-width: none;
+  }
+
+  .department-status-filter {
+    width: 100%;
+  }
+}
+.departments-success {
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  background: #f0fdf4;
+  color: #15803d;
+  font-size: 14px;
+}
+
+.employee-form-grid textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 11px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font: inherit;
+  resize: vertical;
+}
+.department-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.department-action-button,
+.department-activate-button,
+.department-deactivate-button {
+  padding: 7px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background: white;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.department-action-button:hover {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.department-activate-button {
+  color: #15803d;
+  background: #f0fdf4;
+}
+
+.department-deactivate-button {
+  color: #dc2626;
+  background: #fef2f2;
+}
+
+.department-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

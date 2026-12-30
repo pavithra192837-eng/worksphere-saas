@@ -1,4 +1,3 @@
-
 import { useState, type FormEvent } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { apiRequest } from "../services/api";
@@ -27,7 +26,18 @@ function LoginPage() {
 
       localStorage.setItem("token", response.data.token);
 
-      navigate("/dashboard");
+      localStorage.setItem(
+        "mustChangePassword",
+        String(response.data.user.mustChangePassword)
+      );
+
+      localStorage.setItem("userRole", response.data.user.role);
+
+      if (response.data.user.mustChangePassword) {
+        navigate("/change-password", { replace: true });
+      } else {
+        navigate("/dashboard", { replace: true });
+      }
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Login failed"

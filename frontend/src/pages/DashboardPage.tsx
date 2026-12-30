@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { apiRequest } from "../services/api";
+import Sidebar from "../components/Sidebar";
 import "./DashboardPage.css";
 
 interface User {
@@ -23,7 +24,7 @@ function DashboardPage() {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   useEffect(() => {
     async function fetchUser() {
       try {
@@ -77,50 +78,12 @@ function DashboardPage() {
 
   return (
     <div className="dashboard-layout">
-
-      {/* Sidebar */}
-      <aside className="dashboard-sidebar">
-        <div className="sidebar-brand">
-          <div className="brand-icon">W</div>
-          <span>WorkSphere</span>
-        </div>
-
-        <p className="sidebar-label">WORKSPACE</p>
-
-        <nav className="sidebar-nav">
-          <a href="#overview" className="nav-item active">
-            <span className="nav-icon">⌂</span>
-            Overview
-          </a>
-
-          <a href="#profile" className="nav-item">
-            <span className="nav-icon">♙</span>
-            My Profile
-          </a>
-
-          <a href="#company" className="nav-item">
-            <span className="nav-icon">▣</span>
-            Company Profile
-          </a>
-        </nav>
-
-        <div className="sidebar-bottom">
-          <div className="sidebar-user">
-            <div className="user-avatar">{initials}</div>
-            <div className="sidebar-user-info">
-              <strong>{user.name}</strong>
-              <span>{formattedRole}</span>
-            </div>
-          </div>
-
-          <button
-            className="sidebar-logout"
-            onClick={handleLogout}
-          >
-            <span>↪</span> Logout
-          </button>
-        </div>
-      </aside>
+      <Sidebar
+        collapsed={sidebarCollapsed}
+        onToggle={() => setSidebarCollapsed((prev) => !prev)}
+        userRole={user.role}
+        onLogout={handleLogout}
+      />
 
       {/* Main content */}
       <main className="dashboard-main">
@@ -128,15 +91,18 @@ function DashboardPage() {
         {/* Topbar */}
         <header className="dashboard-topbar">
           <div>
-            <span className="topbar-label">WORKSPACE / OVERVIEW</span>
-            <h1>Dashboard</h1>
+            <p className="topbar-label">WORKSPACE / OVERVIEW</p>
+            <h2>Overview</h2>
           </div>
 
-          <div className="topbar-profile">
-            <div className="user-avatar">{initials}</div>
-            <div>
+          <div className="topbar-user">
+            <div className="user-avatar">
+              {user.name.charAt(0).toUpperCase()}
+            </div>
+
+            <div className="topbar-user-details">
               <strong>{user.name}</strong>
-              <span>{formattedRole}</span>
+              <span>{user.role.replace("_", " ")}</span>
             </div>
           </div>
         </header>
@@ -144,47 +110,43 @@ function DashboardPage() {
         <div className="dashboard-content">
 
           {/* Welcome section */}
-          <section className="welcome-section" id="overview">
+          <section className="dashboard-welcome">
             <div>
-              <p className="welcome-label">YOUR WORKSPACE</p>
-              <h2>Welcome back, {user.name}!</h2>
+              <span className="welcome-eyebrow">YOUR WORKSPACE</span>
+
+              <h1>Welcome back, {user.name}!</h1>
+
               <p>
-                Your company workspace is ready. Here's your account overview.
+                Here's your company workspace at a glance.
+                Manage your people and keep your operations organized.
               </p>
             </div>
 
-            <div className="welcome-decoration">W</div>
+            <div className="welcome-decoration">
+              <span>W</span>
+            </div>
           </section>
 
           {/* Overview cards */}
           <section className="overview-grid">
 
-            <div className="overview-card">
-              <div className="overview-card-top">
-                <span>COMPANY</span>
-                <span className="overview-icon purple">▣</span>
-              </div>
+            <article className="overview-card">
+              <span className="overview-card-label">COMPANY</span>
               <h3>{user.company.companyName}</h3>
               <p>Registered workspace</p>
-            </div>
+            </article>
 
-            <div className="overview-card">
-              <div className="overview-card-top">
-                <span>ACCOUNT ROLE</span>
-                <span className="overview-icon blue">♙</span>
-              </div>
-              <h3>{formattedRole}</h3>
+            <article className="overview-card">
+              <span className="overview-card-label">ACCOUNT ROLE</span>
+              <h3>{user.role.replace("_", " ")}</h3>
               <p>Your current access role</p>
-            </div>
+            </article>
 
-            <div className="overview-card">
-              <div className="overview-card-top">
-                <span>EMPLOYEE ID</span>
-                <span className="overview-icon orange">#</span>
-              </div>
+            <article className="overview-card">
+              <span className="overview-card-label">EMPLOYEE ID</span>
               <h3>{user.employeeId || "Not assigned"}</h3>
               <p>Account identification</p>
-            </div>
+            </article>
 
           </section>
 
