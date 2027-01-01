@@ -1,16 +1,23 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
+// ========================================
+// PRISMA CLIENT GENERATOR
+// ========================================
 
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
 }
 
+// ========================================
+// DATABASE CONNECTION
+// ========================================
+
 datasource db {
   provider = "postgresql"
 }
+
+// ========================================
+// ENUMS
+// ========================================
 
 enum Role {
   COMPANY_OWNER
@@ -18,16 +25,42 @@ enum Role {
   EMPLOYEE
 }
 
+enum DailyReportStatus {
+  DRAFT
+  SUBMITTED
+  UNDER_REVIEW
+  APPROVED
+  REVISION_REQUESTED
+}
+
+enum SOPStatus {
+  DRAFT
+  PUBLISHED
+  INACTIVE
+}
+
+// ========================================
+// COMPANY MODEL
+// ========================================
+
 model Company {
-  id            String       @id @default(uuid()) @db.Uuid
+  id            String   @id @default(uuid()) @db.Uuid
   companyName   String
-  companyEmail  String       @unique
+  companyEmail  String   @unique
   contactNumber String
   website       String?
-  createdAt     DateTime     @default(now())
-  users         User[]
-  departments   Department[]
+  createdAt     DateTime @default(now())
+
+  // Relationships
+  users        User[]
+  departments  Department[]
+  dailyReports DailyReport[]
+  sops         SOP[]
 }
+
+// ========================================
+// USER MODEL
+// ========================================
 
 model User {
   id                 String   @id @default(uuid()) @db.Uuid
@@ -44,12 +77,27 @@ model User {
   mustChangePassword Boolean  @default(false)
   createdAt          DateTime @default(now())
 
+  // Company and Department relationships
   company    Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
   department Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
 
+  // Daily Report relationships
+  dailyReports    DailyReport[] @relation("EmployeeReports")
+  reviewedReports DailyReport[] @relation("ManagerReviews")
+
+  // SOP relationships
+  createdSOPs             SOP[]                    @relation("SOPCreator")
+  sopAcknowledgements     SOPAcknowledgement[]
+  sopChecklistCompletions SOPChecklistCompletion[]
+
+  // Indexes
   @@index([companyId])
   @@index([departmentId])
 }
+
+// ========================================
+// DEPARTMENT MODEL
+// ========================================
 
 model Department {
   id          String   @id @default(uuid()) @db.Uuid
@@ -59,8 +107,160 @@ model Department {
   isActive    Boolean  @default(true)
   createdAt   DateTime @default(now())
 
+  // Relationships
   company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  users   User[]
 
+  users User[]
+  sops  SOP[]
+
+  // Constraints
   @@unique([companyId, name])
+}
+
+// ========================================
+// DAILY REPORT MODEL
+// ========================================
+
+model DailyReport {
+  id                 String            @id @default(uuid()) @db.Uuid
+  employeeId         String            @db.Uuid
+  companyId          String            @db.Uuid
+  reportDate         DateTime          @db.Date
+
+  // Report details
+  workSummary        String
+  tasksCompleted     String
+  workInProgress     String?
+  pendingTasks       String?
+  challenges         String?
+  additionalComments String?
+
+  // Report status
+  status             DailyReportStatus @default(DRAFT)
+
+  // Manager review
+  managerFeedback    String?
+  reviewedBy         String?           @db.Uuid
+  reviewedAt         DateTime?
+
+  // Timestamps
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+
+  // Relationships
+  employee User @relation("EmployeeReports", fields: [employeeId], references: [id], onDelete: Cascade)
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  reviewer User? @relation("ManagerReviews", fields: [reviewedBy], references: [id], onDelete: SetNull)
+
+  // Constraints and indexes
+  @@unique([employeeId, reportDate])
+  @@index([companyId, reportDate])
+  @@index([employeeId, status])
+  @@index([reviewedBy])
+}
+
+// ========================================
+// SOP MODEL
+// ========================================
+
+model SOP {
+  id           String    @id @default(uuid()) @db.Uuid
+  companyId    String    @db.Uuid
+  departmentId String?   @db.Uuid
+
+  // SOP details
+  title        String
+  description  String?
+  instructions String
+
+  // SOP status
+  status       SOPStatus @default(DRAFT)
+
+  // Creator
+  createdBy    String    @db.Uuid
+
+  // Timestamps
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  // Relationships
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  department Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+
+  creator User @relation("SOPCreator", fields: [createdBy], references: [id], onDelete: Restrict)
+
+  checklistItems   SOPChecklistItem[]
+  acknowledgements SOPAcknowledgement[]
+
+  // Indexes
+  @@index([companyId, status])
+  @@index([departmentId])
+  @@index([createdBy])
+}
+
+// ========================================
+// SOP CHECKLIST ITEM MODEL
+// ========================================
+
+model SOPChecklistItem {
+  id          String @id @default(uuid()) @db.Uuid
+  sopId       String @db.Uuid
+  description String
+  order       Int
+
+  // Relationships
+  sop SOP @relation(fields: [sopId], references: [id], onDelete: Cascade)
+
+  completions SOPChecklistCompletion[]
+
+  // Constraints and indexes
+  @@unique([sopId, order])
+  @@index([sopId])
+}
+
+// ========================================
+// SOP ACKNOWLEDGEMENT MODEL
+// ========================================
+
+model SOPAcknowledgement {
+  id             String   @id @default(uuid()) @db.Uuid
+  sopId          String   @db.Uuid
+  employeeId     String   @db.Uuid
+  acknowledgedAt DateTime @default(now())
+
+  // Relationships
+  sop SOP @relation(fields: [sopId], references: [id], onDelete: Cascade)
+
+  employee User @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  // Prevent duplicate acknowledgements
+  @@unique([sopId, employeeId])
+
+  // Indexes
+  @@index([employeeId])
+}
+
+// ========================================
+// SOP CHECKLIST COMPLETION MODEL
+// ========================================
+
+model SOPChecklistCompletion {
+  id              String   @id @default(uuid()) @db.Uuid
+  checklistItemId String   @db.Uuid
+  employeeId      String   @db.Uuid
+  completedAt     DateTime @default(now())
+
+  // Relationships
+  checklistItem SOPChecklistItem @relation(fields: [checklistItemId], references: [id], onDelete: Cascade)
+
+  employee User @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  // Prevent duplicate checklist completions
+  @@unique([checklistItemId, employeeId])
+
+  // Indexes
+  @@index([employeeId])
 }

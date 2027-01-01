@@ -6,6 +6,8 @@ import departmentRoutes from "./routes/department.routes.js";
 import employeeRoutes from "./routes/employee.routes.js";
 import usersRoutes from "./routes/users.routes.js";
 import { requirePasswordChanged } from "./middleware/password.middleware.js";
+import reportRoutes from "./routes/report.routes.js";
+import sopRoutes from "./routes/sop.routes.js";
 import {
   authenticateToken,
   authorizeRoles
@@ -22,6 +24,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api/departments", departmentRoutes);
 app.use("/api/employees", employeeRoutes);
 app.use("/api/users", usersRoutes);
+app.use("/api/reports", reportRoutes);
+app.use("/api/sops", sopRoutes);
 
 // Health check route
 app.get("/api/health", (req, res) => {
