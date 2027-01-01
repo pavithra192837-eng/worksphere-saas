@@ -1,0 +1,407 @@
+
+.my-sops-page {
+  width: 100%;
+  min-width: 0;
+  padding: 28px;
+  color: #1e293b;
+}
+
+.my-sops-page-header,
+.my-sops-detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.my-sops-eyebrow {
+  color: #6366f1;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-top: 6px;
+}
+
+.my-sops-page h1,
+.my-sops-detail-header h1 {
+  margin: 8px 0;
+  font-size: 27px;
+}
+
+.my-sops-page-header p,
+.my-sops-detail-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.my-sops-refresh-button,
+.my-sops-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  color: #475569;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.my-sops-back-button {
+  margin-bottom: 22px;
+}
+
+.my-sops-refresh-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.my-sops-list {
+  display: grid;
+  gap: 15px;
+}
+
+.my-sops-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 21px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.my-sops-card-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  place-items: center;
+  color: #6366f1;
+  background: #eef2ff;
+  border-radius: 11px;
+}
+
+.my-sops-card-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.my-sops-published-label {
+  color: #15803d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
+
+.my-sops-card h2 {
+  margin: 6px 0;
+  font-size: 16px;
+}
+
+.my-sops-card p {
+  margin: 0 0 8px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.my-sops-card small {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.my-sops-card > button,
+.my-sops-acknowledgement button {
+  padding: 10px 15px;
+  color: white;
+  background: #6366f1;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.my-sops-card > button:hover,
+.my-sops-acknowledgement button:hover {
+  background: #4f46e5;
+}
+
+.my-sops-state {
+  display: flex;
+  min-height: 220px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #64748b;
+  text-align: center;
+}
+
+.my-sops-state h2,
+.my-sops-state p {
+  margin: 0;
+}
+
+.my-sops-state h2 {
+  color: #334155;
+  font-size: 16px;
+}
+
+.my-sops-state p {
+  font-size: 13px;
+}
+
+.my-sops-state button {
+  padding: 9px 14px;
+  color: white;
+  background: #6366f1;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.my-sops-error,
+.my-sops-action-error {
+  color: #dc2626;
+}
+
+.my-sops-loader {
+  width: 25px;
+  height: 25px;
+  border: 3px solid #e0e7ff;
+  border-top-color: #6366f1;
+  border-radius: 50%;
+  animation: my-sops-spin 0.8s linear infinite;
+}
+
+@keyframes my-sops-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* SOP detail */
+
+.my-sops-detail-header {
+  padding: 22px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.my-sops-detail-header > svg {
+  color: #6366f1;
+}
+
+.my-sops-instructions,
+.my-sops-checklist {
+  padding: 22px;
+  margin-bottom: 17px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.my-sops-instructions h2,
+.my-sops-checklist h2 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.my-sops-instructions p {
+  margin: 0;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.my-sops-progress-heading,
+.my-sops-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.my-sops-progress-heading p,
+.my-sops-section-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.my-sops-progress-heading strong {
+  color: #6366f1;
+  font-size: 22px;
+}
+
+.my-sops-progress-track {
+  height: 9px;
+  margin-top: 18px;
+  overflow: hidden;
+  background: #e2e8f0;
+  border-radius: 20px;
+}
+
+.my-sops-progress-fill {
+  height: 100%;
+  background: #6366f1;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.my-sops-acknowledgement {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px;
+  margin-bottom: 17px;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  border-radius: 12px;
+}
+
+.my-sops-acknowledgement h2 {
+  margin: 0 0 7px;
+  color: #3730a3;
+  font-size: 14px;
+}
+
+.my-sops-acknowledgement p {
+  margin: 0;
+  color: #4f46e5;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.my-sops-acknowledgement button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.my-sops-section-heading {
+  margin-bottom: 18px;
+}
+
+.my-sops-section-heading > svg {
+  color: #6366f1;
+}
+
+.my-sops-checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 15px 5px;
+  border-top: 1px solid #f1f5f9;
+  color: #334155;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.my-sops-checklist-item input {
+  width: 16px;
+  height: 16px;
+  accent-color: #6366f1;
+}
+
+.my-sops-checklist-item > svg {
+  flex-shrink: 0;
+  color: #94a3b8;
+}
+
+.my-sops-checklist-item.completed {
+  color: #64748b;
+}
+
+.my-sops-checklist-item.completed > svg {
+  color: #16a34a;
+}
+
+.my-sops-checklist-item small {
+  margin-left: auto;
+  color: #94a3b8;
+}
+
+.my-sops-empty-checklist {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.my-sops-action-error {
+  font-size: 13px;
+}
+
+@media (max-width: 650px) {
+  .my-sops-page {
+    padding: 16px;
+  }
+
+  .my-sops-page-header,
+  .my-sops-acknowledgement {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .my-sops-card {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .my-sops-card > button {
+    margin-left: 66px;
+  }
+
+  .my-sops-detail-header {
+    padding: 16px;
+  }
+}
+.my-sops-progress-card p {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.my-sops-progress-card span {
+  font-size: 14px;
+  font-weight: 500;
+}
+.my-sops-dashboard-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.5s ease;
+  margin-bottom: 20px;
+  
+}
+
+.my-sops-dashboard-btn:hover {
+  background: var(--background-secondary);
+  border-color: var(--primary-color);
+}
+.my-sops-page-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+
+}
+
+.my-sops-page-header h1 {
+  margin-bottom: 0px;
+}

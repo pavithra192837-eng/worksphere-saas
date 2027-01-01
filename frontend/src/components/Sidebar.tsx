@@ -9,6 +9,10 @@ import {
   ChevronLeft,
   ChevronRight,
   LogOut,
+  ClipboardCheck,
+  BookOpenCheck,
+  FileText,
+  ClipboardList,
 } from "lucide-react";
 
 interface SidebarProps {
@@ -44,6 +48,30 @@ function Sidebar({
     roles: ["COMPANY_OWNER", "MANAGER"],
   },
   {
+  label: "SOP Management",
+  path: "/sops",
+  icon: ClipboardCheck,
+  roles: ["COMPANY_OWNER", "MANAGER"],
+  },
+  {
+  label: "Team Reports",
+  path: "/team-reports",
+  icon: ClipboardList,
+  roles: ["COMPANY_OWNER", "MANAGER"],
+  },
+  {
+  label: "My SOPs",
+  path: "/my-sops",
+  icon: BookOpenCheck,
+  roles: ["EMPLOYEE"],
+  },
+  {
+    label: "Daily Reports",
+    path: "/daily-reports",
+    icon: FileText,
+    roles: ["EMPLOYEE"],
+  },
+  {
     label: "My Profile",
     path: "/profile",
     icon: UserCircle,
@@ -55,6 +83,7 @@ function Sidebar({
     icon: KeyRound,
     roles: ["COMPANY_OWNER", "MANAGER", "EMPLOYEE"],
   },
+  
 ];
 
   const visibleItems = navigationItems.filter((item) =>

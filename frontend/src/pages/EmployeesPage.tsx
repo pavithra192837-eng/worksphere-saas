@@ -428,7 +428,10 @@ function EmployeesPage() {
             <button
               type="button"
               className="employee-refresh-button"
-              onClick={() => void loadEmployees()}
+              onClick={() => {
+                setLoading(true);
+                void loadEmployees();
+              }}
               disabled={loading}
               aria-label="Refresh employees"
             >

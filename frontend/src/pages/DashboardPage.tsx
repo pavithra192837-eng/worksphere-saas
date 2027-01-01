@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { apiRequest } from "../services/api";
@@ -17,6 +16,23 @@ interface User {
     companyEmail: string;
   };
 }
+interface DashboardReport {
+  id: string;
+  status:
+    | "DRAFT"
+    | "SUBMITTED"
+    | "UNDER_REVIEW"
+    | "APPROVED"
+    | "REVISION_REQUESTED";
+}
+
+interface ReportStats {
+  total: number;
+  drafts: number;
+  pending: number;
+  approved: number;
+  revisions: number;
+}
 
 function DashboardPage() {
   const navigate = useNavigate();
@@ -25,24 +41,83 @@ function DashboardPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  useEffect(() => {
-    async function fetchUser() {
-      try {
-        const response = await apiRequest("/auth/me");
-        setUser(response.user);
-      } catch (err) {
-        localStorage.removeItem("token");
-        setError(
-          err instanceof Error ? err.message : "Authentication failed"
-        );
-        navigate("/login", { replace: true });
-      } finally {
-        setLoading(false);
-      }
-    }
+  const [reportStats, setReportStats] = useState<ReportStats>({
+      total: 0,
+      drafts: 0,
+      pending: 0,
+      approved: 0,
+      revisions: 0,
+    });
 
-    fetchUser();
-  }, [navigate]);
+    const [reportsLoading, setReportsLoading] = useState(true);
+    const [reportsError, setReportsError] = useState("");
+    useEffect(() => {
+  async function fetchDashboardData() {
+    try {
+      // Step 1: Fetch logged-in user details
+      const userResponse = await apiRequest("/auth/me");
+
+      const currentUser: User = userResponse.user;
+
+      setUser(currentUser);
+
+      // Step 2: Choose API based on user role
+      const endpoint =
+        currentUser.role === "EMPLOYEE"
+          ? "/reports/my"
+          : "/reports";
+
+      // Step 3: Fetch daily reports
+      const reportResponse = await apiRequest(endpoint);
+
+      const reports: DashboardReport[] =
+        reportResponse.reports ?? [];
+
+      // Step 4: Calculate statistics
+      setReportStats({
+        total: reports.length,
+
+        drafts: reports.filter(
+          (report) => report.status === "DRAFT"
+        ).length,
+
+        pending: reports.filter(
+          (report) =>
+            report.status === "SUBMITTED" ||
+            report.status === "UNDER_REVIEW"
+        ).length,
+
+        approved: reports.filter(
+          (report) => report.status === "APPROVED"
+        ).length,
+
+        revisions: reports.filter(
+          (report) =>
+            report.status === "REVISION_REQUESTED"
+        ).length,
+      });
+    } catch (err) {
+      const message =
+        err instanceof Error
+          ? err.message
+          : "Unable to load dashboard data";
+
+      // Only authentication failure should clear the token
+      // A report API failure should not log out the user.
+      if (!localStorage.getItem("token")) {
+        setError(message);
+        navigate("/login", { replace: true });
+      } else {
+        setReportsError(message);
+      }
+    } finally {
+      setLoading(false);
+      setReportsLoading(false);
+    }
+  }
+
+  fetchDashboardData();
+}, [navigate]);
 
   function handleLogout() {
     localStorage.removeItem("token");
@@ -75,7 +150,57 @@ function DashboardPage() {
     .toUpperCase();
 
   const formattedRole = user.role.replaceAll("_", " ");
-
+  const reportCards =
+  user.role === "EMPLOYEE"
+    ? [
+        {
+          label: "TOTAL REPORTS",
+          value: reportStats.total,
+          description: "Your submitted and saved reports",
+        },
+        {
+          label: "DRAFT REPORTS",
+          value: reportStats.drafts,
+          description: "Reports waiting for submission",
+        },
+        {
+          label: "PENDING REVIEW",
+          value: reportStats.pending,
+          description: "Reports awaiting manager review",
+        },
+        {
+          label: "APPROVED",
+          value: reportStats.approved,
+          description: "Reports approved by manager",
+        },
+        {
+          label: "REVISION REQUESTED",
+          value: reportStats.revisions,
+          description: "Reports requiring your attention",
+        },
+      ]
+    : [
+        {
+          label: "TOTAL REPORTS",
+          value: reportStats.total,
+          description: "Reports in your accessible workspace",
+        },
+        {
+          label: "PENDING REVIEWS",
+          value: reportStats.pending,
+          description: "Reports waiting for review",
+        },
+        {
+          label: "APPROVED",
+          value: reportStats.approved,
+          description: "Successfully approved reports",
+        },
+        {
+          label: "REVISION REQUESTED",
+          value: reportStats.revisions,
+          description: "Reports returned for correction",
+        },
+      ];
   return (
     <div className="dashboard-layout">
       <Sidebar
@@ -149,7 +274,68 @@ function DashboardPage() {
             </article>
 
           </section>
+          {/* Report statistics */}
+          {/* Daily Reports Statistics */}
+          <section className="report-stats-section">
+            <div className="section-heading">
+              <div>
+                <h2>Daily Reports Overview</h2>
+                <p>
+                  {user.role === "EMPLOYEE"
+                    ? "Track your daily work reports"
+                    : "Monitor daily work reports and reviews"}
+                </p>
+              </div>
 
+              <span className="section-badge">
+                {user.role === "EMPLOYEE"
+                  ? "My Reports"
+                  : "Team Reports"}
+              </span>
+            </div>
+
+            {reportsLoading ? (
+              <p className="reports-loading">
+                Loading report statistics...
+              </p>
+            ) : reportsError ? (
+              <p className="reports-error">{reportsError}</p>
+            ) : (
+              <div className="report-stats-grid">
+                {reportCards.map((card) => (
+                  <article
+                    className="report-stat-card"
+                    key={card.label}
+                  >
+                    <span className="report-stat-label">
+                      {card.label}
+                    </span>
+
+                    <h3>{card.value}</h3>
+
+                    <p>{card.description}</p>
+                  </article>
+                ))}
+              </div>
+            )}
+
+            <button
+              className="dashboard-reports-link"
+              onClick={() =>
+                navigate(
+                  user.role === "EMPLOYEE"
+                    ? "/daily-reports"
+                    : "/team-reports"
+                )
+              }
+            >
+              {user.role === "EMPLOYEE"
+                ? "View My Reports"
+                : "View Team Reports"}
+
+              <span>→</span>
+            </button>
+          </section>
           {/* Profile and company details */}
           <section className="details-section" id="profile">
 

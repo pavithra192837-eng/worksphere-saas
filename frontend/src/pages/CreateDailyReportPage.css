@@ -1,0 +1,247 @@
+
+.create-report-page {
+  width: 100%;
+  min-width: 0;
+  padding: 28px;
+  color: #1e293b;
+}
+
+.create-report-header {
+  margin-bottom: 25px;
+}
+
+.create-report-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0;
+  margin-bottom: 38px;
+  border: none;
+  background: transparent;
+  color: #1e293b;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.create-report-back-btn:hover {
+  color: #6366f1;
+}
+
+.create-report-eyebrow {
+  margin-bottom: 6px;
+  color: #6366f1;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.create-report-header h1 {
+  margin: 8px 0;
+  font-size: 27px;
+}
+
+.create-report-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.create-report-section {
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.create-report-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.create-report-section-heading h2 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+.create-report-section-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.create-report-section-heading > svg {
+  color: #6366f1;
+}
+
+.create-report-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.create-report-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.create-report-field label {
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.create-report-field label span {
+  color: #dc2626;
+}
+
+.create-report-field textarea,
+.create-report-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 13px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.create-report-field textarea {
+  min-height: 105px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.create-report-field textarea::placeholder {
+  color: #94a3b8;
+}
+
+.create-report-field textarea:focus,
+.create-report-field input:focus {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 3px #eef2ff;
+}
+
+.create-report-field input:disabled,
+.create-report-field textarea:disabled {
+  background: #f8fafc;
+  cursor: not-allowed;
+}
+
+.create-report-date-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.create-report-date-input > svg {
+  position: absolute;
+  left: 12px;
+  color: #64748b;
+  pointer-events: none;
+}
+
+.create-report-date-input input {
+  padding-left: 39px;
+}
+
+.create-report-error {
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+.create-report-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.create-report-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.create-report-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.create-report-cancel-btn {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+}
+
+.create-report-cancel-btn:hover:not(:disabled) {
+  background: #f8fafc;
+}
+
+.create-report-draft-btn {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+}
+
+.create-report-draft-btn:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.create-report-submit-btn {
+  border: none;
+  background: #6366f1;
+  color: #ffffff;
+}
+
+.create-report-submit-btn:hover:not(:disabled) {
+  background: #4f46e5;
+}
+
+@media (max-width: 800px) {
+  .create-report-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .create-report-page {
+    padding: 16px;
+  }
+
+  .create-report-section {
+    padding: 16px;
+  }
+
+  .create-report-actions {
+    flex-direction: column;
+  }
+
+  .create-report-actions button {
+    width: 100%;
+  }
+}
